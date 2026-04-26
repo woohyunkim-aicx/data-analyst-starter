@@ -1,0 +1,71 @@
+{
+  "version": "1.0.0",
+  "description": "/das-init 실행 시 LLM이 사용자에게 물어볼 질문 목록. AskUserQuestion 으로 한 번에 4개씩 묶어서 물음.",
+  "questions": [
+    {
+      "id": "dw_priority",
+      "header": "DW 우선순위",
+      "question": "가장 자주 쓰는 데이터 웨어하우스 1순위는?",
+      "options": [
+        {"label": "BigQuery (GCP)", "value": "bigquery"},
+        {"label": "Presto / Trino / Athena", "value": "presto"},
+        {"label": "Hive / Spark on Hadoop (Zeppelin)", "value": "spark"},
+        {"label": "기타 (직접 입력)", "value": "other"}
+      ]
+    },
+    {
+      "id": "bi_tool",
+      "header": "BI 1순위",
+      "question": "메인 BI 도구는?",
+      "options": [
+        {"label": "Tableau", "value": "tableau"},
+        {"label": "Looker / Looker Studio", "value": "looker"},
+        {"label": "Redash", "value": "redash"},
+        {"label": "Metabase / Superset / 기타", "value": "other"}
+      ]
+    },
+    {
+      "id": "output_channel",
+      "header": "결과 채널",
+      "question": "분석 결과가 가장 자주 가는 곳은?",
+      "options": [
+        {"label": "Notion", "value": "notion"},
+        {"label": "Confluence", "value": "confluence"},
+        {"label": "Slack 메시지/DM", "value": "slack"},
+        {"label": "BI 대시보드 임베드", "value": "bi"}
+      ]
+    },
+    {
+      "id": "pii_strength",
+      "header": "PII 강도",
+      "question": "PII 가드 강도를 확인합니다 (디폴트: 강).",
+      "options": [
+        {"label": "강 — 차단, 우회는 PII_OK.flag로만 (추천)", "value": "strict"},
+        {"label": "중 — 경고만, 차단 안 함", "value": "warn"},
+        {"label": "약 — 메모만 출력", "value": "info"}
+      ]
+    },
+    {
+      "id": "domain_metrics",
+      "header": "도메인 메트릭",
+      "question": "회사에서 자주 쓰는 핵심 메트릭 정의를 입력해주세요 (예: '활성 라이더 = 최근 7일 내 1건 이상 배달 완료한 라이더'). 모르면 'skip' 입력 — 나중에 /das-config 로 채울 수 있음.",
+      "type": "freeform"
+    },
+    {
+      "id": "rider_id_pattern",
+      "header": "라이더 ID 패턴",
+      "question": "회사 라이더 ID에 명백한 패턴이 있나요? (예: 'R-' 시작, 'rider_' 시작 등) PII 가드에 추가 패턴으로 등록합니다. 없으면 'skip'.",
+      "type": "freeform"
+    },
+    {
+      "id": "global_import",
+      "header": "글로벌 import",
+      "question": "글로벌 ~/.claude/CLAUDE.md 에 한 줄 import (`@~/.claude/plugins/data-analyst-starter/PROFILE.md`)을 추가할까요?",
+      "default": "no",
+      "options": [
+        {"label": "No — 슬래시 커맨드만으로 충분 (디폴트, 추천)", "value": "no"},
+        {"label": "Yes — 매 세션에 PROFILE.md 자동 로드", "value": "yes"}
+      ]
+    }
+  ]
+}

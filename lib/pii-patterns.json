@@ -1,0 +1,57 @@
+{
+  "version": "1.0.0",
+  "description": "한국 PII 정규식 패턴. 오탐(false positive) 줄이려고 컨텍스트 단어와 함께 검사하는 패턴은 contextual에 둠.",
+  "strict": [
+    {
+      "name": "주민등록번호",
+      "pattern": "\\b\\d{6}-?[1-4]\\d{6}\\b",
+      "severity": "block",
+      "guidance": "주민번호는 절대 LLM에 넘기지 마세요. 마스킹: 'YYMMDD-XXXXXXX'"
+    },
+    {
+      "name": "외국인등록번호",
+      "pattern": "\\b\\d{6}-?[5-8]\\d{6}\\b",
+      "severity": "block",
+      "guidance": "외국인등록번호는 절대 LLM에 넘기지 마세요."
+    },
+    {
+      "name": "휴대폰번호",
+      "pattern": "\\b01[016-9][\\s-]?\\d{3,4}[\\s-]?\\d{4}\\b",
+      "severity": "block",
+      "guidance": "휴대폰 번호는 마스킹: '010-XXXX-XXXX' 또는 hash 처리"
+    },
+    {
+      "name": "신용카드번호",
+      "pattern": "\\b(?:\\d{4}[\\s-]?){3}\\d{4}\\b",
+      "severity": "block",
+      "guidance": "카드번호는 절대 LLM에 넘기지 마세요."
+    }
+  ],
+  "contextual": [
+    {
+      "name": "이메일주소",
+      "pattern": "\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b",
+      "severity": "warn",
+      "exclude_domains": ["example.com", "test.com", "localhost"],
+      "guidance": "실제 사용자 이메일이면 hash 또는 도메인만 남기기 (예: '***@gmail.com')"
+    },
+    {
+      "name": "은행계좌번호",
+      "pattern": "\\b\\d{3,6}-?\\d{2,6}-?\\d{6,}\\b",
+      "severity": "warn",
+      "guidance": "계좌번호 패턴 의심 — 의도한 것이면 PII_OK.flag 생성, 아니면 마스킹"
+    }
+  ],
+  "custom_keywords": [
+    "라이더_실명",
+    "rider_name",
+    "rider_phone",
+    "real_name",
+    "phone_number"
+  ],
+  "bypass": {
+    "flag_file": "PII_OK.flag",
+    "scope": "session_only",
+    "note": "프로젝트 루트에 PII_OK.flag 파일이 있으면 차단을 경고로 다운그레이드. 세션 종료 시 삭제 권장."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "woohyunkim-data-analyst-starter",
+  "owner": {
+    "name": "Woohyun Kim",
+    "email": "woohyun.kim@aicx.kr"
+  },
+  "plugins": [
+    {
+      "name": "data-analyst-starter",
+      "source": "./",
+      "description": "Korean data analyst onboarding for Claude Code — environment audit, 2-step interview, additive setup, with Korean PII guards and analyst frameworks (BigQuery / Presto / Spark / pandas / OST / A·B).",
+      "version": "0.1.0",
+      "category": "workflow",
+      "tags": ["data-analyst", "korean", "sql", "bigquery", "presto", "spark", "pii", "eda", "analysis", "onboarding"]
+    }
+  ]
+}
