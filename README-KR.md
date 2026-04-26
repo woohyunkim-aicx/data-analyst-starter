@@ -21,9 +21,11 @@
 
 | 종류 | 개수 | 목록 |
 |---|---|---|
-| 슬래시 커맨드 | 14 | `/das-init`, `/das-detect`, `/das-uninstall`, `/das-status`, `/das-config`, `/sql-help`, `/eda`, `/analysis-brief`, `/metric-agreement`, `/notion-export`, `/slack-summary`, `/zeppelin-import`, `/redash-fetch`, `/pii-scan` |
-| 서브에이전트 | 5 | `sql-mentor`, `data-explainer`, `analysis-planner`, `eda-runner`, `pii-sentinel` |
-| 스킬 | 14 | BigQuery / Presto / Spark / pandas / 분석가 프레임워크 / 1-pager 템플릿 / Notion·Slack 포맷 / PII 마스킹 / 도메인 사전 / Redash·Zeppelin 브릿지 + **통계 검정** / **대용량 처리** / **메트릭 합의** |
+| 슬래시 커맨드 | 16 | `/das-init`, `/das-memory`, `/sql-help`, `/eda`, `/analysis-brief`, `/metric-agreement`, `/pre-share`, `/notion-export`, `/slack-summary`, `/zeppelin-import`, `/redash-fetch`, `/pii-scan`, `/das-status`, `/das-config`, `/das-detect`, `/das-uninstall` |
+| 서브에이전트 | 5 | `sql-mentor` (sonnet), `data-explainer` (sonnet), `analysis-planner` (**opus**), `eda-runner` (sonnet), `pii-sentinel` (sonnet — haiku 미사용) |
+| 스킬 | 15 | BigQuery / Presto / Spark / pandas / 분석가 프레임워크 / 1-pager / Notion·Slack 포맷 / PII 마스킹 / 도메인 사전 / Redash·Zeppelin / 통계 검정 / 대용량 처리 / 메트릭 합의 / **공유 전 체크리스트** |
+| 운영 정책 | 5 | `RULES.md` (10개 영구 규칙) / `TRIGGERS.md` (자동 트리거 매트릭스) / `PIPELINES.md` (6개 워크플로우 체인) / `CODING-STANDARDS.md` / `SKILL-PRIORITY.md` |
+| 메모리 | 4-type | user (PROFILE.md) / feedback / project / reference + MEMORY.md 인덱스 |
 | Hook | 3 | UserPromptSubmit + PreToolUse:Write\|Edit + PreToolUse:Bash (모두 PII 가드) |
 
 ## 설치

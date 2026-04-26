@@ -30,9 +30,11 @@ The default Claude Code experience assumes a software engineer working on TypeSc
 
 | Type | Count | Examples |
 |---|---|---|
-| Slash commands | 14 | `/das-init`, `/sql-help`, `/eda`, `/analysis-brief`, `/metric-agreement`, `/notion-export`, `/slack-summary`, `/zeppelin-import`, `/redash-fetch`, `/pii-scan`, `/das-status`, `/das-config`, `/das-detect`, `/das-uninstall` |
-| Subagents | 5 | `sql-mentor`, `data-explainer`, `analysis-planner`, `eda-runner`, `pii-sentinel` |
-| Skills | 14 | BigQuery / Presto / Spark / pandas / analyst-frameworks / 1-pager template / Notion·Slack format / PII masking / delivery glossary / Redash-Zeppelin bridge / **statistical tests** / **large-data patterns** / **metric agreement** |
+| Slash commands | 16 | `/das-init`, `/das-memory`, `/sql-help`, `/eda`, `/analysis-brief`, `/metric-agreement`, `/pre-share`, `/notion-export`, `/slack-summary`, `/zeppelin-import`, `/redash-fetch`, `/pii-scan`, `/das-status`, `/das-config`, `/das-detect`, `/das-uninstall` |
+| Subagents | 5 | `sql-mentor` (sonnet), `data-explainer` (sonnet), `analysis-planner` (**opus**), `eda-runner` (sonnet), `pii-sentinel` (sonnet — no haiku, stability first) |
+| Skills | 15 | BigQuery / Presto / Spark / pandas / analyst-frameworks / 1-pager / Notion·Slack format / PII masking / delivery glossary / Redash-Zeppelin / statistical tests / large-data / metric agreement / **pre-share checklist** |
+| Runtime policies | 5 | `RULES.md` (10 hard rules) / `TRIGGERS.md` (auto-trigger matrix) / `PIPELINES.md` (6 chains) / `CODING-STANDARDS.md` / `SKILL-PRIORITY.md` |
+| Memory | 4-type | user (PROFILE.md) / feedback / project / reference + MEMORY.md index |
 | Hooks | 3 | UserPromptSubmit + PreToolUse:Write\|Edit + PreToolUse:Bash (all PII guards) |
 
 ---

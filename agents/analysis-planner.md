@@ -1,7 +1,7 @@
 ---
 name: analysis-planner
 description: 분석 주제 탐색·기획 전문가. 1-pager 작성, 가설 도출, 세그먼트·지표·실험 설계. PM 프레임워크를 데이터 분석가 관점으로 재해석.
-model: sonnet
+model: opus
 tools: Read, Grep, Glob
 ---
 

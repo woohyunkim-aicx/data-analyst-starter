@@ -1,7 +1,7 @@
 {
   "name": "data-analyst-starter",
-  "version": "0.1.0",
-  "description": "Korean data analyst onboarding for Claude Code — environment audit, 2-step interview, additive setup. Includes Korean PII guards (휴대폰·주민번호·이메일·계좌), DW dialect skills (BigQuery/Presto/Spark), and analyst frameworks (1-pager, OST, A·B, statistical tests, large-data patterns).",
+  "version": "0.2.0",
+  "description": "Korean data analyst onboarding for Claude Code — env audit, 2-step interview, additive setup. Korean PII guards + DW dialect skills (BQ/Presto/Spark) + analyst frameworks (1-pager, OST, A·B, statistical tests, large-data) + runtime policies (RULES, TRIGGERS, PIPELINES, CODING-STANDARDS) + memory 4-type + pre-share checklist.",
   "author": {
     "name": "Woohyun Kim",
     "url": "https://github.com/woohyunkim-aicx"

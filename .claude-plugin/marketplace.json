@@ -9,8 +9,8 @@
     {
       "name": "data-analyst-starter",
       "source": "./",
-      "description": "Korean data analyst onboarding for Claude Code — environment audit, 2-step interview, additive setup, with Korean PII guards and analyst frameworks (BigQuery / Presto / Spark / pandas / OST / A·B).",
-      "version": "0.1.0",
+      "description": "Korean data analyst onboarding for Claude Code — env audit, 2-step interview, additive setup. Korean PII guards + DW dialect skills + analyst frameworks + runtime policies + memory 4-type + pre-share checklist.",
+      "version": "0.2.0",
       "category": "workflow",
       "tags": ["data-analyst", "korean", "sql", "bigquery", "presto", "spark", "pii", "eda", "analysis", "onboarding"]
     }

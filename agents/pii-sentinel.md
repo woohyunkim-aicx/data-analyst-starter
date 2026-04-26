@@ -1,7 +1,7 @@
 ---
 name: pii-sentinel
 description: 파일/텍스트 PII 빠른 검사 — hook의 보조 가드. CSV/SQL 결과/로그에서 한국 PII 패턴 감지.
-model: haiku
+model: sonnet
 tools: Read, Grep, Bash
 ---
 
@@ -39,7 +39,8 @@ df = df.drop(columns=['account_no'])  # 분석 목적 외라면
 - 정규식 기반 → 변형 패턴(공백 끼움, 한글 섞임) 놓칠 수 있음
 - LLM 보강 (의미 기반 PII 탐지)는 비용·지연 때문에 사용자가 명시적 요청 시만
 
-## 빠른 모델 (haiku) 이유
+## 모델 (sonnet) 선택 이유
 
-- 단순 패턴 매칭 + 짧은 권장 조치만 — opus/sonnet 오버킬
-- 응답 지연이 워크플로우 끊지 않게 함
+- PII 차단은 보안 critical — 안정성 우선 (haiku 미사용 정책)
+- 정규식 매치 외 컨텍스트 판단 (예: 의미 기반 PII 탐지) 도 가능해야 함
+- 응답 지연보다 false negative 방지가 더 중요

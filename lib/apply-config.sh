@@ -42,7 +42,7 @@ METRICS=$(parse domain_metrics)
 RIDER_PATTERN=$(parse rider_id_pattern)
 GLOBAL_IMPORT=$(parse global_import)
 
-# PROFILE.md 작성
+# PROFILE.md 작성 (runtime/* + memory/MEMORY.md import 포함)
 cat > "$PROFILE" <<EOF
 # PROFILE.md — data-analyst-starter 사용자 프로필
 
@@ -63,6 +63,7 @@ cat > "$PROFILE" <<EOF
 - 언어: 한국어 메인 + 친절 설명
 - 자율성: 실행 전 항상 컴펌 (보수적, 학습 모드)
 - 외부 연동: 마크다운/CSV grid only (MCP 토큰 없음)
+- 모델 정책: opus (큰 그림·설계) / sonnet (실행) — haiku 미사용 (안정성 우선)
 
 ## 도메인 메트릭 사전
 
@@ -74,15 +75,32 @@ $METRICS
 
 ---
 
+## 운영 정책 (모든 분석가 공통)
+
+@~/.claude/plugins/data-analyst-starter/runtime/RULES.md
+@~/.claude/plugins/data-analyst-starter/runtime/TRIGGERS.md
+@~/.claude/plugins/data-analyst-starter/runtime/PIPELINES.md
+@~/.claude/plugins/data-analyst-starter/runtime/CODING-STANDARDS.md
+@~/.claude/plugins/data-analyst-starter/runtime/SKILL-PRIORITY.md
+
+## 메모리 인덱스 (분석가별)
+
+@~/.claude/plugins/data-analyst-starter/memory/MEMORY.md
+
+---
+
 ## LLM 사용 가이드 (Claude Code 본인용)
 
-위 사용자 컨텍스트를 따라 다음 디폴트로 동작:
+위 사용자 컨텍스트 + 운영 정책을 따라 다음 디폴트로 동작:
 
 1. SQL 작성 시 dialect는 **$DW** 우선 (요청 없으면 BQ도 후보로 제시)
 2. 분석 결과 문서화는 **$OUT_CHAN** 포맷에 맞춰 마크다운 출력
 3. 코드 설명은 한국어로 친절히, 신입 분석가 기준
 4. PII 패턴 발견 시 강도 **$PII** 적용 (hook이 1차 차단, 본인은 2차 가드)
 5. 도메인 메트릭 정의를 따름. 정의되지 않은 메트릭이면 사용자에게 정의를 물어볼 것 (잘못된 추측 금지)
+6. RULES.md 의 R1-R10 영구 규칙 항상 준수 (특히 R1 타임존, R2 분모0, R3 p-hacking, R7 PII)
+7. TRIGGERS.md 의 자동 트리거 매트릭스 따라 적절한 명령·스킬·에이전트 제안
+8. SKILL-PRIORITY.md 따라 process(metric-agreement, analysis-brief) → implementation(SQL/EDA) → output(notion/slack) 순서
 
 EOF
 

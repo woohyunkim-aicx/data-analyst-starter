@@ -3,6 +3,14 @@ PROFILE.md
 CONFLICTS.md
 IMPROVEMENT-PROPOSAL.md
 
+# Per-user memory (analyst-specific, not committed)
+memory/feedback/*.md
+memory/project/*.md
+memory/reference/*.md
+!memory/feedback/.gitkeep
+!memory/project/.gitkeep
+!memory/reference/.gitkeep
+
 # PII bypass flag (must never leak into git history)
 PII_OK.flag
 **/PII_OK.flag

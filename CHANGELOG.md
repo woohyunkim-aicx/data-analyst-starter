@@ -5,6 +5,44 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] — 2026-04-26
+
+### Added — Harness elements from sister tooling
+
+#### Runtime policies (`runtime/`)
+- `RULES.md` — 10 hard feedback rules (KST timezone, divide-by-zero guard, p-hacking ban, definition agreement, PII strict, no guessing, notebook structure, etc.)
+- `TRIGGERS.md` — workflow auto-trigger matrix (input data → action, analysis → action, SQL → action, learning → action, output → action, safety → action, memory → action) with priority order
+- `PIPELINES.md` — 6 explicit agent chains (new analysis, A·B, large data, PII safety, Zeppelin import, learning mode)
+- `CODING-STANDARDS.md` — analyst-specific naming, notebook cell structure, missing-data handling, SQL standards, period-over-period guards, viz standards
+- `SKILL-PRIORITY.md` — process > implementation > analysis > output ordering rule
+
+#### Memory 4-type system (`memory/`)
+- `MEMORY.md` index with type taxonomy (user/feedback/project/reference) + save/recall policy
+- `memory/feedback/` `memory/project/` `memory/reference/` directories with `.gitkeep`
+- `/das-memory` command (list / add / recall / remove subcommands)
+
+#### Pre-share guard
+- `/pre-share` command — 7-point checklist before sharing analysis externally
+- `skills/pre-share-checklist/SKILL.md` — PII / company secrets / masking verification / metric definition / data source / confounders / statistical safety
+- Channel-specific extra guards (Slack, Notion, Confluence, email, public)
+
+#### Model tier alignment with user policy
+- `analysis-planner` agent: sonnet → **opus** (big-picture hypothesis tree work)
+- `pii-sentinel` agent: haiku → **sonnet** (NO haiku per user global policy "stability > speed")
+- All agents now have explicit `model:` declaration with rationale
+
+### Changed
+- `lib/apply-config.sh` — generated `PROFILE.md` now imports all 5 runtime policies + memory MEMORY.md
+- `lib/detect.sh` `OUR_COMMANDS` array — added `das-memory`, `pre-share`
+- `lib/detect.sh` `OUR_SKILLS` array — added `pre-share-checklist`
+- `plugin.json` and `marketplace.json` description updated to reflect v0.2 scope
+
+### Notes
+- All v0.1 coexistence guarantees preserved (no external file modification, opt-in single-line CLAUDE.md import only, clean uninstall)
+- Memory files (`memory/{feedback,project,reference}/*.md`) are user-specific — not committed (`.gitignore` updated)
+
+---
+
 ## [0.1.0] — 2026-04-26
 
 ### Added — Initial release

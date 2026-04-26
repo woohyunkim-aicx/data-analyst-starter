@@ -83,9 +83,9 @@ if [[ -d "$CLAUDE_HOME/commands" ]]; then
 fi
 
 # 7) 충돌 검사: 우리 플러그인이 추가하는 이름과 비교
-OUR_COMMANDS=(das-init das-detect das-uninstall das-status das-config sql-help eda analysis-brief metric-agreement notion-export slack-summary zeppelin-import redash-fetch pii-scan)
+OUR_COMMANDS=(das-init das-detect das-uninstall das-status das-config das-memory sql-help eda analysis-brief metric-agreement notion-export slack-summary zeppelin-import redash-fetch pii-scan pre-share)
 OUR_AGENTS=(sql-mentor data-explainer analysis-planner eda-runner pii-sentinel)
-OUR_SKILLS=(bigquery-patterns presto-trino-patterns spark-sql-patterns pandas-eda analyst-frameworks analysis-brief-template notion-export-format slack-summary-format pii-masking-rules delivery-domain-glossary redash-zeppelin-bridge statistical-tests large-data-patterns metric-agreement-template)
+OUR_SKILLS=(bigquery-patterns presto-trino-patterns spark-sql-patterns pandas-eda analyst-frameworks analysis-brief-template notion-export-format slack-summary-format pii-masking-rules delivery-domain-glossary redash-zeppelin-bridge statistical-tests large-data-patterns metric-agreement-template pre-share-checklist)
 
 CMD_CONFLICTS=()
 for o in "${OUR_COMMANDS[@]}"; do
